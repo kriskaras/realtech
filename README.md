@@ -60,3 +60,25 @@ PropertyIQ analyzes properties and tells you:
 ## How It Works
 
 ### 1. Candidate Retrieval (Spatial + Temporal Filtering)
+
+Pull 20-30 candidate sales within:
+- Radius: 0.5-2km (adaptive)
+- Recency: 24 months (widen if needed)
+- Property type match (with fallback logic)
+
+### 2. Intelligent Comp Scoring
+
+Each comparable gets a similarity score (0-1) based on:
+- **Distance penalty** (closer = better)
+- **Time decay** (recent = better)
+- **Size similarity** (sqm match preferred, beds secondary)
+- **Property type match** (exact > similar > fallback)
+- **Outlier penalty** (extreme £/sqm penalized)
+
+Algorithm surfaces:
+- Top 10 candidates for user review
+- Top 5-8 selected comps for baseline estimate
+
+### 3. Multi-Strategy Analysis
+
+**BRR Strategy:**
